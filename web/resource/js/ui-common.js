@@ -159,37 +159,9 @@ $(document).ready(function() {
 		}
 	});
 
-	$(".file-wrap").each(function(){
-		$(this).find('input[type="file"').on({
-			change : function(){
-				var $target = $(this).closest(".file-wrap").find('input[type="text"]');
-				var $value = $(this).val();
-				$target.val($value);
-			}
-		});
-	});
+	UIUtils.initFileUpload(".file-wrap");
 
-	//현금영수증 신청 이벤트
-	$("#cashType input").on({
-		click : function(){
-			var $value = $(this).attr("id");
-
-			var $section = $(this).closest(".inner-section");
-			var activeClass = "on";
-
-			switch ($value) {
-				case "cash05":
-					$section.addClass(activeClass);
-				break;
-				case "cash06":
-					$section.removeClass(activeClass);
-				break;
-				default:
-					$section.addClass(activeClass);
-				break;
-			}
-		}
-	});
+	UIUtils.initSectionToggle("cashType", "cash05", "cash06");
 	//현금영수증 개인/사업자 선택 이벤트
 	$("#chkType input").on({
 		click : function(){
@@ -216,25 +188,5 @@ $(document).ready(function() {
 			}
 		}
 	});
-	//세금계산서
-	$("#taxType input").on({
-		click : function(){
-			var $value = $(this).attr("id");
-
-			var $section = $(this).closest(".inner-section");
-			var activeClass = "on";
-
-			switch ($value) {
-				case "tax05":
-					$section.addClass(activeClass);
-				break;
-				case "tax06":
-					$section.removeClass(activeClass);
-				break;
-				default:
-					$section.addClass(activeClass);
-				break;
-			}
-		}
-	});
+	UIUtils.initSectionToggle("taxType", "tax05", "tax06");
 });

@@ -100,28 +100,7 @@ $(document).ready(function(){
 		}
 	});
 
-	//수량 선택
-	$(".btn-minus").on({
-		click : function(){
-			var $target = $(this).closest(".btn-quantity").find("input");
-			var $value = $target.val();
-
-			var exp = eval($value) - 1;
-			if(exp <= 0){
-				exp = 0;
-			}
-			$target.val(exp);
-		}
-	});
-	$(".btn-plus").on({
-		click : function(){
-			var $target = $(this).closest(".btn-quantity").find("input");
-			var $value = $target.val();
-
-			var exp = eval($value) + 1;
-			$target.val(exp);
-		}
-	});
+	UIUtils.initQuantityButtons();
 
 	//
 	$(".btn_accord").on({
@@ -157,13 +136,5 @@ $(document).ready(function(){
 		}
 	});
 
-	$(".file_wrap").each(function(){
-		$(this).find('input[type="file"').on({
-			change : function(){
-				var $target = $(this).closest(".file_wrap").find('input[type="text"]');
-				var $value = $(this).val();
-				$target.val($value);
-			}
-		});
-	});
+	UIUtils.initFileUpload(".file_wrap");
 });
