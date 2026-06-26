@@ -106,7 +106,7 @@ $(document).ready(function(){
 			var $target = $(this).closest(".btn-quantity").find("input");
 			var $value = $target.val();
 
-			var exp = eval($value) - 1;
+			var exp = (parseInt($value, 10) || 0) - 1;
 			if(exp <= 0){
 				exp = 0;
 			}
@@ -118,7 +118,7 @@ $(document).ready(function(){
 			var $target = $(this).closest(".btn-quantity").find("input");
 			var $value = $target.val();
 
-			var exp = eval($value) + 1;
+			var exp = (parseInt($value, 10) || 0) + 1;
 			$target.val(exp);
 		}
 	});

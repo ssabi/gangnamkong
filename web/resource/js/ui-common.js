@@ -137,7 +137,6 @@ $(document).ready(function() {
 			e.preventDefault();
 
 			var href = $(this).attr("href");
-			console.log(href);
 			var $target = $(href);
 			//var $target = $(".modal");
 			
