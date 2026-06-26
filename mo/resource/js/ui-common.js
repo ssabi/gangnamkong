@@ -1,4 +1,5 @@
-$(document).ready(function(){
+function moUIInit($) {
+	var utils = (typeof MoUIUtils !== 'undefined') ? MoUIUtils : {};
 	//Main Visual Swiper
 	var visualSwiper = new Swiper('.visual_swiper .swiper-container', {
 		loop: true,
@@ -42,7 +43,7 @@ $(document).ready(function(){
 		change : function(){
 			var selVal = $(this).val();
 			$(this).removeClass("default");
-			if(selVal == "default"){
+			if(utils.isDefaultSelect ? utils.isDefaultSelect(selVal) : selVal == "default"){
 				$(this).addClass("default");
 			}
 		}
@@ -105,11 +106,7 @@ $(document).ready(function(){
 		click : function(){
 			var $target = $(this).closest(".btn-quantity").find("input");
 			var $value = $target.val();
-
-			var exp = eval($value) - 1;
-			if(exp <= 0){
-				exp = 0;
-			}
+			var exp = utils.calculateQuantity ? utils.calculateQuantity($value, "minus") : Math.max(0, parseInt($value, 10) - 1);
 			$target.val(exp);
 		}
 	});
@@ -117,8 +114,7 @@ $(document).ready(function(){
 		click : function(){
 			var $target = $(this).closest(".btn-quantity").find("input");
 			var $value = $target.val();
-
-			var exp = eval($value) + 1;
+			var exp = utils.calculateQuantity ? utils.calculateQuantity($value, "plus") : parseInt($value, 10) + 1;
 			$target.val(exp);
 		}
 	});
@@ -158,7 +154,7 @@ $(document).ready(function(){
 	});
 
 	$(".file_wrap").each(function(){
-		$(this).find('input[type="file"').on({
+		$(this).find('input[type="file"]').on({
 			change : function(){
 				var $target = $(this).closest(".file_wrap").find('input[type="text"]');
 				var $value = $(this).val();
@@ -166,4 +162,10 @@ $(document).ready(function(){
 			}
 		});
 	});
-});
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = moUIInit;
+} else {
+	$(document).ready(function() { moUIInit($); });
+}
