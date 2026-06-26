@@ -1,9 +1,11 @@
-$(document).ready(function() {
+function webUIInit($) {
+	var utils = (typeof WebUIUtils !== 'undefined') ? WebUIUtils : {};
+
 	$(window).on({
 		scroll : function(){
 			var scrollTop = $(this).scrollTop();
 			var $target = $("#header");
-			if(scrollTop >= 80){
+			if(utils.shouldFixHeader ? utils.shouldFixHeader(scrollTop) : scrollTop >= 80){
 				$target.addClass("fixed");
 			}else{
 				$target.removeClass("fixed");
@@ -160,7 +162,7 @@ $(document).ready(function() {
 	});
 
 	$(".file-wrap").each(function(){
-		$(this).find('input[type="file"').on({
+		$(this).find('input[type="file"]').on({
 			change : function(){
 				var $target = $(this).closest(".file-wrap").find('input[type="text"]');
 				var $value = $(this).val();
@@ -173,20 +175,14 @@ $(document).ready(function() {
 	$("#cashType input").on({
 		click : function(){
 			var $value = $(this).attr("id");
-
 			var $section = $(this).closest(".inner-section");
 			var activeClass = "on";
+			var action = utils.getCashReceiptAction ? utils.getCashReceiptAction($value) : ($value === "cash06" ? "remove" : "add");
 
-			switch ($value) {
-				case "cash05":
-					$section.addClass(activeClass);
-				break;
-				case "cash06":
-					$section.removeClass(activeClass);
-				break;
-				default:
-					$section.addClass(activeClass);
-				break;
+			if (action === "add") {
+				$section.addClass(activeClass);
+			} else {
+				$section.removeClass(activeClass);
 			}
 		}
 	});
@@ -194,47 +190,34 @@ $(document).ready(function() {
 	$("#chkType input").on({
 		click : function(){
 			var $value = $(this).attr("id");
-
 			var $phone = $(".type-individual");
 			var $business = $(".type-business");
-
 			var activeClass = "show";
+			var result = utils.getCheckTypeAction ? utils.getCheckTypeAction($value) : { phone: ($value === "type02" ? "remove" : "add"), business: ($value === "type02" ? "add" : "remove") };
 
-			switch ($value) {
-				case "type01":
-					$phone.addClass(activeClass);
-					$business.removeClass(activeClass);
-				break;
-				case "type02":
-					$phone.removeClass(activeClass);
-					$business.addClass(activeClass);
-				break;
-				default:
-					$phone.addClass(activeClass);
-					$business.removeClass(activeClass);
-				break;
-			}
+			if (result.phone === "add") { $phone.addClass(activeClass); } else { $phone.removeClass(activeClass); }
+			if (result.business === "add") { $business.addClass(activeClass); } else { $business.removeClass(activeClass); }
 		}
 	});
 	//세금계산서
 	$("#taxType input").on({
 		click : function(){
 			var $value = $(this).attr("id");
-
 			var $section = $(this).closest(".inner-section");
 			var activeClass = "on";
+			var action = utils.getTaxAction ? utils.getTaxAction($value) : ($value === "tax06" ? "remove" : "add");
 
-			switch ($value) {
-				case "tax05":
-					$section.addClass(activeClass);
-				break;
-				case "tax06":
-					$section.removeClass(activeClass);
-				break;
-				default:
-					$section.addClass(activeClass);
-				break;
+			if (action === "add") {
+				$section.addClass(activeClass);
+			} else {
+				$section.removeClass(activeClass);
 			}
 		}
 	});
-});
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = webUIInit;
+} else {
+	$(document).ready(function() { webUIInit($); });
+}
