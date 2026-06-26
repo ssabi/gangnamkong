@@ -27,54 +27,60 @@ $(document).ready(function() {
 
 	//20210506 수정 Start
 	//Main Visual Swiper
-	var visualSwiper = new Swiper('.visual .swiper-container', {
-		//loop: true,
-		autoplay: {
-			delay: 5000,
-			disableOnInteraction: false,
-		},
-		navigation: {
-			nextEl: '.swiper-button-next',
-			prevEl: '.swiper-button-prev',
-		},
-	});
-	//20210506 수정 End
-	var newSwiper = new Swiper('.new-product .swiper-container', {
-		slidesPerView: 'auto',
-		//slidesPerView: 4,
-		//spaceBetween: 30,
-		navigation: {
-			nextEl: '.swiper-button-next',
-			prevEl: '.swiper-button-prev',
-		},
-		on:{
-			transitionEnd:function(s){
-				//s.updateSize();
-				//s.updateSlides();
-				//s.updateProgress();
-				s.update();
+	if ($('.visual .swiper-container').length) {
+		var visualSwiper = new Swiper('.visual .swiper-container', {
+			//loop: true,
+			autoplay: {
+				delay: 5000,
+				disableOnInteraction: false,
 			},
-			transitionStart:function(s){
-				//s.updateSize();
-				//s.updateSlides();
-				//s.updateProgress();
-				s.update();
+			navigation: {
+				nextEl: '.swiper-button-next',
+				prevEl: '.swiper-button-prev',
+			},
+		});
+	}
+	//20210506 수정 End
+	if ($('.new-product .swiper-container').length) {
+		var newSwiper = new Swiper('.new-product .swiper-container', {
+			slidesPerView: 'auto',
+			//slidesPerView: 4,
+			//spaceBetween: 30,
+			navigation: {
+				nextEl: '.swiper-button-next',
+				prevEl: '.swiper-button-prev',
+			},
+			on:{
+				transitionEnd:function(s){
+					//s.updateSize();
+					//s.updateSlides();
+					//s.updateProgress();
+					s.update();
+				},
+				transitionStart:function(s){
+					//s.updateSize();
+					//s.updateSlides();
+					//s.updateProgress();
+					s.update();
+				}
 			}
-		}
-	});
-	var recipeSwiper = new Swiper('.recipe .swiper-container', {
-		slidesPerView: 'auto',
-		spaceBetween: 30,
-		loop: true,
-		preventClicks: true,
-		navigation: {
-			nextEl: '.recipe-control .swiper-button-next',
-			prevEl: '.recipe-control .swiper-button-prev'
-		},
-		pagination: {
-			el: '.recipe-pagination .swiper-pagination'
-		}
-	});
+		});
+	}
+	if ($('.recipe .swiper-container').length) {
+		var recipeSwiper = new Swiper('.recipe .swiper-container', {
+			slidesPerView: 'auto',
+			spaceBetween: 30,
+			loop: true,
+			preventClicks: true,
+			navigation: {
+				nextEl: '.recipe-control .swiper-button-next',
+				prevEl: '.recipe-control .swiper-button-prev'
+			},
+			pagination: {
+				el: '.recipe-pagination .swiper-pagination'
+			}
+		});
+	}
 
 	//찜하기
 	$( '.ico-heart' ).click( function() {
@@ -99,15 +105,17 @@ $(document).ready(function() {
 	*/
 
 	//관련상품 스와이퍼
-	var RelatedSwiper = new Swiper('.sub-bottom-swiper .swiper-container', {
-		slidesPerView: 4,
-		loop: true,
-		spaceBetween: 20,
-		navigation: {
-			nextEl: '.swiper-button-next',
-			prevEl: '.swiper-button-prev',
-		},
-	});
+	if ($('.sub-bottom-swiper .swiper-container').length) {
+		var RelatedSwiper = new Swiper('.sub-bottom-swiper .swiper-container', {
+			slidesPerView: 4,
+			loop: true,
+			spaceBetween: 20,
+			navigation: {
+				nextEl: '.swiper-button-next',
+				prevEl: '.swiper-button-prev',
+			},
+		});
+	}
 
 	//마이페이지 메뉴
 	$('.left-menu li').click(function(){
@@ -132,30 +140,28 @@ $(document).ready(function() {
 	});
 
 	//모달 - 수량 선택
+	$(".modal .close").on({
+		click : function(){
+			$(this).closest(".modal").fadeOut(200);
+		}
+	});
+
+	$(document).on('mousedown touchstart focusin', function(e){
+		if($(e.target).closest(".modal-dialog").length === 0) {
+			$(".modal").fadeOut(200);
+		}
+	});
+
 	$(".btn-modal").on({
 		click : function(e){
 			e.preventDefault();
 
 			var href = $(this).attr("href");
-			console.log(href);
+			if (!href) return;
 			var $target = $(href);
-			//var $target = $(".modal");
-			
+			if (!$target.length) return;
 
 			$target.fadeIn(200);
-
-			$(".modal .close").on({
-				click : function(){
-					$(this).closest(".modal").fadeOut(200);
-				}
-			});
-
-			$(document).on('mousedown touchstart focusin', function(e){
-				//console.log($(e.target));
-				if($(e.target).closest(".modal-dialog").length === 0) {
-					$(".modal").fadeOut(200);
-				}
-			});
 		}
 	});
 
